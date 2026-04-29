@@ -1,0 +1,42 @@
+import React, { useState } from "react";
+
+export default function App() {
+  const [symbol, setSymbol] = useState("");
+  const [prediction, setPrediction] = useState("");
+
+  const handlePredict = () => {
+    if (!symbol) {
+      alert("Enter stock symbol");
+      return;
+    }
+
+    // Dummy prediction (since backend won’t work online)
+    setPrediction(`Prediction for ${symbol}: ₹${(Math.random() * 1000).toFixed(2)}`);
+  };
+
+  return (
+    <div style={{ textAlign: "center", marginTop: "50px" }}>
+      <h1>📈 Stock Price Predictor</h1>
+
+      <input
+        type="text"
+        placeholder="Enter stock symbol (e.g. AAPL)"
+        value={symbol}
+        onChange={(e) => setSymbol(e.target.value)}
+        style={{ padding: "10px", width: "250px" }}
+      />
+
+      <br /><br />
+
+      <button onClick={handlePredict} style={{ padding: "10px 20px" }}>
+        Predict
+      </button>
+
+      {prediction && (
+        <div style={{ marginTop: "20px" }}>
+          <h2>{prediction}</h2>
+        </div>
+      )}
+    </div>
+  );
+}
